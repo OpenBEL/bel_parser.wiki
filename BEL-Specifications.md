@@ -1,4 +1,4 @@
-## Definitions
+## Components
 
 BEL specifications comprise:
 
@@ -23,3 +23,28 @@ BEL specifications comprise:
   - Mechanisms for upgrading BEL expressions from one specification version to another.
   - Example: Converting BEL 1.0 `kin(HGNC:AKT1)` to BEL 2.0 `act(p(HGNC:AKT1), ma(DEFAULT:kin))`
   - BEL 1.0 upgrades: [bel_parser/language/version1_0/upgrades/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/upgrades)
+
+These components are loaded automatically by [BaseSpecification](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/language/base_specification.rb). You just have describe the specification and which path to load the components from.
+
+```ruby
+# Loads components within version2_0/. 
+# Describe the version (major.minor) and URI.
+
+module BELParser
+  module Language
+    module Version2_0
+      # Version2_0 specification defines the BEL 2.0 specification.
+      class Specification < BaseSpecification
+        BaseSpecification.load_version_path('version2_0')
+
+        def initialize
+          @version = '2.0'.freeze
+          @uri     = 'http://www.openbel.org/2.0'
+          load_language_constants(Version2_0)
+          freeze
+        end
+      end 
+    end 
+  end 
+end
+```
