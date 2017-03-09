@@ -1,5 +1,3 @@
-The following document will refer to _bel_parser_ components taken from the implementation of BEL 2.0.
-
 ## Definitions
 
 BEL specifications comprise:
