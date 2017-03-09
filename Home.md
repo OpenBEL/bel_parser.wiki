@@ -12,5 +12,7 @@ Capabilities:
 
 ## Details
 
-[BEL Specifications](BEL-Specifications)
-
+- [BEL Specifications](BEL-Specifications)
+  - What objects make up a specification? How is it implemented?
+- [Syntax and Semantic Analysis](Syntax and Semantic Analysis)
+  - How are syntax and semantic rules defined? How are these rules executed?
