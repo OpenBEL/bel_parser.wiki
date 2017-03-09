@@ -14,7 +14,8 @@ At a glance here are the layers:
 
 Each parser turn text input (usually a line ending with `\n`) into an AST.
 
-**Parsers are concerned with recognizing BEL expression structures. They don't care about the content beyond matching simple character patterns. Content is checked using syntax and semantic functions relative to the BEL specification.** 
+#### Important
+Parsers are concerned with recognizing BEL expression structures. They don't care about the content beyond matching simple character patterns. Content is checked using syntax and semantic functions relative to the BEL specification. 
 
 There are three groups of parsers:
 
