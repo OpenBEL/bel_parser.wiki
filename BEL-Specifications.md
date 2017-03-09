@@ -21,3 +21,7 @@ BEL specifications comprise:
   - The observed interaction between a subject and object in a BEL expression. The most used relationship classes are either causal or correlative.
   - Example: `directlyIncreases` represents a direct, physical interaction where increase in the amount of a subject causes an increase in the amount of an object
   - BEL 2.0 relationships: [bel_parser/language/version2_0/relationships/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/relationships)
+- Upgrades
+  - Mechanisms for upgrading BEL expressions from one specification version to another.
+  - Example: Converting BEL 1.0 `kin(HGNC:AKT1)` to BEL 2.0 `act(p(HGNC:AKT1), ma(DEFAULT:kin))`
+  - BEL 2.0 upgrades: [bel_parser/language/version1_0/upgrades/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/upgrades)
