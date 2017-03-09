@@ -1,3 +1,9 @@
+## Overview
+
+BEL specifications are defined within the _bel_parser_ gem. The components of the specifications were designed to be separate from its application (e.g. semantic analysis, autocomplete, etc) to maximize reuse.
+
+Currently BEL 1.0 and 2.0 are implemented separately within the gem.
+
 ## Components
 
 BEL specifications comprise:
