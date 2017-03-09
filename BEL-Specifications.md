@@ -17,3 +17,7 @@ BEL specifications comprise:
   - A biological identifier is given one or more types to specify what it codes for. Value encodings are hierarchical.
   - Example: `AKT1` as defined by [HGNC](http://www.genenames.org/) can code for a Gene, Protein, or RNA, which we specify as value encodings.
   - BEL 2.0 value encodings: [bel_parser/language/version2_0/value_encodings/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/value_encodings)
+- Relationships
+  - The observed interaction between a subject and object in a BEL expression. The most used relationship classes are either causal or correlative.
+  - Example: `directlyIncreases` represents a direct, physical interaction where increase in the amount of a subject causes an increase in the amount of an object
+  - BEL 2.0 relationships: [bel_parser/language/version2_0/relationships/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/relationships)
