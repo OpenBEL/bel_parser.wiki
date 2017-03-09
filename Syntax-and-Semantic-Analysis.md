@@ -45,3 +45,52 @@ Note the following:
 - Parsers use composition to build larger structures (e.g. Parameter uses Identifier and String).
 - Multiple parsers can be executed on the input to determine the best match (see [BELParser::ASTGenerator](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/ast_generator.rb)).
 - You can filter for an AST of interest using [BELParser::ASTFilter](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/ast_filter.rb) wrapped around ASTGenerator.
+
+#### Parsing for a specific node type
+
+[Screencast](https://asciinema.org/a/106394)
+
+Annotated code example:
+
+```
+require 'bel_parser'
+
+# Generate all AST that can be recognized from the input.
+ast_results =
+  BELParser::ASTGenerator.new(
+    "p(HGNC:AKT1) => bp(MESHPP:Apoptosis)\n"
+  ).each.to_a
+
+# Now let's parse and filter for just simple_statement AST node types.
+statement_results =
+  BELParser::ASTFilter.new(
+    BELParser::ASTGenerator.new("p(HGNC:AKT1) => bp(MESHPP:Apoptosis)\n"),
+    :simple_statement
+  ).each.to_a
+statement_ast = statement_results.last.last
+puts statement_ast
+
+#(simple-statement
+#  (statement
+#    (subject
+#      (term
+#        (function
+#          (identifier "p"))
+#        (argument
+#          (parameter
+#            (prefix
+#              (identifier "HGNC"))
+#            (value
+#              (identifier "AKT1"))))))
+#    (relationship "=>")
+#    (object
+#      (term
+#        (function
+#          (identifier "bp"))
+#        (argument
+#          (parameter
+#            (prefix
+#              (identifier "MESHPP"))
+#            (value
+#              (identifier "Apoptosis")))))) nil))
+```
