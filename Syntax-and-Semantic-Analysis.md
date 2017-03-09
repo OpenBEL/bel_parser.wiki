@@ -14,7 +14,6 @@ At a glance here are the layers:
 
 Each parser turn text input (usually a line ending with `\n`) into an AST.
 
-#### Important
 Parsers are concerned with recognizing BEL expression structures. They don't care about the content beyond matching simple character patterns. Content is checked using syntax and semantic functions relative to the BEL specification. 
 
 There are three groups of parsers:
@@ -34,8 +33,14 @@ There are three groups of parsers:
   - Simple Statement
   - Nested Statement
   - Statement Comment
+- BEL Script
+  - Define Annotation
+  - Define Namespace
+  - Set Document
+  - Set
+  - Unset
 
 Note the following:
 
-- Parsers are concerned 
 - Parsers use composition to build larger structures (e.g. Parameter uses Identifier and String).
+- Multiple parsers can be executed on the input to determine the best match (see [BELParser::ASTGenerator](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/ast_generator.rb)).
