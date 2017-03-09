@@ -24,4 +24,4 @@ BEL specifications comprise:
 - Upgrades
   - Mechanisms for upgrading BEL expressions from one specification version to another.
   - Example: Converting BEL 1.0 `kin(HGNC:AKT1)` to BEL 2.0 `act(p(HGNC:AKT1), ma(DEFAULT:kin))`
-  - BEL 2.0 upgrades: [bel_parser/language/version1_0/upgrades/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/upgrades)
+  - BEL 1.0 upgrades: [bel_parser/language/version1_0/upgrades/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/upgrades)
