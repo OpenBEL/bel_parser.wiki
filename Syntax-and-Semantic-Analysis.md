@@ -44,3 +44,4 @@ Note the following:
 
 - Parsers use composition to build larger structures (e.g. Parameter uses Identifier and String).
 - Multiple parsers can be executed on the input to determine the best match (see [BELParser::ASTGenerator](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/ast_generator.rb)).
+- You can filter for an AST of interest using [BELParser::ASTFilter](https://github.com/OpenBEL/bel_parser/blob/master/lib/bel_parser/ast_filter.rb) wrapped around ASTGenerator.
