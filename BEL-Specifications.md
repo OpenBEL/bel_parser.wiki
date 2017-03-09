@@ -1,1 +1,15 @@
+The following document will refer to _bel_parser_ components taken from the implementation of BEL 2.0.
+
 ## Definitions
+
+BEL specifications comprise:
+
+- Functions
+  - Indicates the types one ore more biological entities. A Function plus its Arguments comprise a Term.
+  - Example: `proteinAbundance`, `biologicalProcess`, ...
+  - See [BEL Terms as Functional Expressions](http://openbel.org/language/version_2.0/bel_specification_version_2.0.html#_bel_terms_as_functional_expressions)
+  - BEL 2.0 functions: [bel_parser/language/version2_0/functions/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/functions)
+- Return Types
+  - Functions return a Return Type to allow composition.
+  - Example: `tloc(p(HGNC:CDKN1A), fromLoc(MESHCS:"Cell Nucleus"), toLoc(MESHCS:Cytoplasm))`; `translocation` accepts an Abundance in the first position and `p(HGNC:CDKN1A)` returns a ProteinAbundance which is a sub-type of Abundance.
+  - BEL 2.0 return types: [bel_parser/language/version2_0/return_types/](https://github.com/OpenBEL/bel_parser/tree/master/lib/bel_parser/language/version2_0/return_types)
