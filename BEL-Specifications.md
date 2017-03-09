@@ -48,3 +48,15 @@ module BELParser
   end 
 end
 ```
+
+BEL specifications can be loaded in one simple call.
+
+```
+BELParser::Language.specification('2.0')
+
+# [7] pry(main)> ls -m BELParser::Language.specification('2.0')
+# BELParser::Language::Specification#methods: 
+#   causal_relationships       deprecated_relationships  freeze_categories  genomic_relationships     inspect                 relationships  self_relationships  value_encoding
+#   correlative_relationships  direct_relationships      function           increasing_relationships  listable_relationships  return_type    upgrades            version       
+#   decreasing_relationships   directed_relationships    functions          indirect_relationships    relationship            return_types   uri               
+```
