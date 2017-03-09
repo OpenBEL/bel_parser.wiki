@@ -12,3 +12,5 @@ Capabilities:
 
 ## Details
 
+[BEL Specifications](BEL-Specifications)
+
